@@ -11,11 +11,28 @@ MAX_LIVELLO = 3
 def dai_indizio(tentativo, codice):
     """Restituisce un indizio confrontando il tentativo con il codice segreto"""
     # TODO
+    if tentativo > codice:
+        indizio  = "Più basso"
+    else:
+        indizio  = "Più alto"
+
+    return indizio
+
 
 
 def stampa_tentativi(n, usati):
     """Stampa la riga dei tentativi: O = disponibile, X = già usato"""
     # TODO
+    riga_tentativi = []
+
+    for i in range(n):
+        if i < usati:
+            riga_tentativi.append("X")
+        else:
+            riga_tentativi.append("O")
+
+    print(" ".join(riga_tentativi))
+
 
 
 def gestisci_livello(livello):
@@ -36,6 +53,29 @@ def gestisci_livello(livello):
     usati = 0
 
     # TODO
+    indovinato = False
+
+    print(f"\nLivello {livello}) {n} tentativi")
+
+    while usati < n and indovinato == False:
+        stampa_tentativi(n, usati)
+
+        tentativo = int(input("Tentativo: "))
+        usati += 1
+
+        if not CODICE_MIN <= tentativo <= CODICE_MAX:
+            print(f"Ricordati che il codice è tra {CODICE_MIN} e {CODICE_MAX}")
+        elif codice == tentativo:
+            indovinato = True
+            print("Accesso consentito!")
+        else:
+            print(dai_indizio(tentativo, codice))
+
+    if indovinato is False:
+        print("GAME OVER: tentativi esauriti!")
+        stampa_tentativi(n, usati)
+
+    return indovinato
 
 
 def main():
